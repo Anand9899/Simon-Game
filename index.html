@@ -7,19 +7,92 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Siman Says Game</h1>
-    <h2>Press any to start the game </h2>
-    <div class="btn-container">
-        <div class="line-one">
-            <div class="btn red" type="button" id="red">Red</div>
-            <div class="btn yellow" type="button" id="yellow">Yellow</div>
+    <main class="game-shell">
+        <header class="game-header">
+            <h1 class="game-title">Simon Says</h1>
+            <p class="game-subtitle">Memorize and repeat the color sequence</p>
+        </header>
+
+        <section class="scoreboard" aria-label="Game statistics">
+            <div class="stat-card">
+                <span class="stat-label">Level</span>
+                <span class="stat-value" id="level-display">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score-display">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Best</span>
+                <span class="stat-value" id="high-score-display">0</span>
+            </div>
+        </section>
+
+        <p class="status-message" id="status-message" aria-live="polite">
+            Press <strong>Start</strong> or any key to begin
+        </p>
+
+        <section class="board" aria-label="Color pads">
+            <button
+                type="button"
+                class="pad pad-red"
+                id="red"
+                data-color="red"
+                aria-label="Red pad (Key Q or 1)"
+            >
+                <span class="pad-label">Red</span>
+                <kbd class="pad-key">Q</kbd>
+            </button>
+
+            <button
+                type="button"
+                class="pad pad-yellow"
+                id="yellow"
+                data-color="yellow"
+                aria-label="Yellow pad (Key W or 2)"
+            >
+                <span class="pad-label">Yellow</span>
+                <kbd class="pad-key">W</kbd>
+            </button>
+
+            <button
+                type="button"
+                class="pad pad-green"
+                id="green"
+                data-color="green"
+                aria-label="Green pad (Key A or 3)"
+            >
+                <span class="pad-label">Green</span>
+                <kbd class="pad-key">A</kbd>
+            </button>
+
+            <button
+                type="button"
+                class="pad pad-purple"
+                id="purple"
+                data-color="purple"
+                aria-label="Purple pad (Key S or 4)"
+            >
+                <span class="pad-label">Purple</span>
+                <kbd class="pad-key">S</kbd>
+            </button>
+        </section>
+
+        <div class="controls">
+            <button type="button" class="control-btn primary-btn" id="start-btn">
+                Start Game
+            </button>
+            <button
+                type="button"
+                class="control-btn secondary-btn"
+                id="sound-btn"
+                aria-pressed="true"
+            >
+                Sound: On
+            </button>
         </div>
-        <div class="line-two">
-            <div class="btn green" type="button" id="green">Green</div>
-            <div class="btn purple" type="button" id="purple">Purple</div>
-        </div>
-    </div>
-    
+    </main>
+
     <script src="app.js"></script>
 </body>
 </html>
